@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay San Antonio Portal | Guagua</title>
+    <style>
+        :root {
+            --brgy-blue: #0056b3;
+            --hover-blue: #003d7a;
+            --white: #ffffff;
+            --gray: #f4f7f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--brgy-blue);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--brgy-blue);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: opacity 0.3s;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.7;
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            padding: 60px 5%;
+            min-height: 90vh;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, var(--brgy-blue), #007bff);
+            color: var(--white);
+            padding: 120px 20px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+
+        /* Container & Grids */
+        .container { max-width: 1100px; margin: auto; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        /* Forms & Cards */
+        .form-container {
+            border: 2px solid var(--brgy-blue);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 450px;
+            margin: 60px auto;
+            box-shadow: 0 10px 25px rgba(0,86,179,0.1);
+        }
+
+        .card {
+            border: 1px solid rgba(0,86,179,0.2);
+            padding: 25px;
+            border-radius: 12px;
+            background: var(--white);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        /* Inputs */
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1.5px solid #d1d9e0;
+            border-radius: 8px;
+            color: var(--brgy-blue);
+            font-size: 1rem;
+        }
+
+        input:focus { border-color: var(--brgy-blue); outline: none; }
+
+        /* Buttons */
+        .btn-blue {
+            background: var(--brgy-blue);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-blue:hover { background: var(--hover-blue); transform: translateY(-2px); }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--brgy-blue);
+            border: none;
+            padding: 14px 30px;
+            cursor: pointer;
+            font-weight: 700;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--brgy-blue);
+            color: var(--brgy-blue);
+            padding: 10px 18px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover { background: var(--brgy-blue); color: white; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th { background: #f8f9fa; color: var(--brgy-blue); text-transform: uppercase; font-size: 0.75rem; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+
+        .status-badge {
+            background: #e7f1ff;
+            color: var(--brgy-blue);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SAN ANTONIO PORTAL</div>
+        <ul id="nav-links">
+            <li><a href="#" onclick="showPage('landing')">Home</a></li>
+            <li><a href="#" onclick="showPage('login')">Login</a></li>
+            <li><a href="#" onclick="showPage('register')">Register</a></li>
+        </ul>
+    </nav>
+
+    <section id="landing" class="page active">
+        <div class="hero">
+            <h1>Barangay San Antonio</h1>
+            <p>Providing efficient, transparent, and digital services to Guagua residents.</p>
+            <button class="btn-white" onclick="showPage('login')">Access Resident Portal</button>
+        </div>
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 30px;">Barangay Digital Services</h2>
+            <div class="grid">
+                <div class="card"><h3>Request Documents</h3><p>Fast processing for Clearance, Residency, and Indigency certificates.</p></div>
+                <div class="card"><h3>Community Updates</h3><p>Stay informed with the latest announcements from the Barangay Council.</p></div>
+                <div class="card"><h3>24/7 Access</h3><p>Check your request status and update your profile anytime, anywhere.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="login" class="page">
+        <div class="form-container">
+            <h2 style="text-align: center; margin-bottom: 5px;">Member Login</h2>
+            <p style="font-size: 0.8rem; text-align: center; color: #666; margin-bottom: 25px;">Enter 'admin' to access official panel</p>
+            <label>Username or Email</label>
+            <input type="text" id="username" placeholder="johndoe123">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="••••••••">
+            <button class="btn-blue" onclick="login()">Sign In</button>
+            <p style="text-align: center; margin-top: 15px; font-size: 0.9rem;">
+                New resident? <a href="#" onclick="showPage('register')">Register here</a>
+            </p>
+        </div>
+    </section>
+
+    <section id="register" class="page">
+        <div class="form-container">
+            <h2 style="text-align: center; margin-bottom: 20px;">Resident Registration</h2>
+            <input type="text" placeholder="Full Name (Last, First, M.I.)">
+            <input type="email" placeholder="Email Address">
+            <select>
+                <option disabled selected>Select Zone/Purok</option>
+                <option>Zone 1</option>
+                <option>Zone 2</option>
+                <option>Zone 3</option>
+                <option>Zone 4</option>
+                <option>Zone 5</option>
+            </select>
+            <input type="password" placeholder="Create Password">
+            <button class="btn-blue" onclick="alert('Registration submitted! Please wait for admin verification.'); showPage('login')">Create Account</button>
+        </div>
+    </section>
+
+    <section id="dashboard" class="page">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <h1 id="user-display">Welcome, Resident</h1>
+                    <p style="color: #666;">Resident Portal | San Antonio, Guagua</p>
+                </div>
+                <button class="btn-outline" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3 style="margin-bottom: 15px;">New Document Request</h3>
+                    <label style="font-size: 0.8rem;">Document Type</label>
+                    <select id="docType">
+                        <option>Barangay Clearance</option>
+                        <option>Certificate of Indigency</option>
+                        <option>Certificate of Residency</option>
+                        <option>Barangay ID Card</option>
+                    </select>
+                    <textarea placeholder="Purpose of request (e.g., Job Requirement, Scholarship)"></textarea>
+                    <button class="btn-blue" onclick="addRequest()">Submit Request</button>
+                </div>
+
+                <div class="card">
+                    <h3>Request Status</h3>
+                    <div id="request-list" style="margin-top:15px;">
+                        <div style="margin-bottom:12px; border-bottom: 1px solid #eee; padding-bottom: 8px;">
+                            <small>Barangay Clearance</small><br>
+                            <span class="status-badge" id="clearance-status">Processing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Barangay Announcements</h3>
+                    <div style="margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <p id="announcement-text" style="font-weight: 500;">Please be advised of the vaccination schedule this coming Saturday at the Barangay Hall.</p>
+                        <small style="color: #888;">Posted: Jan 2, 2026</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px;">
+                <h3>Account Information</h3>
+                <div class="grid" style="grid-template-columns: 1fr 1fr; margin-top: 10px;">
+                    <p><strong>Full Name:</strong> <span id="profile-name">Juan Dela Cruz</span></p>
+                    <p><strong>Resident ID:</strong> 2026-SA-0492</p>
+                    <p><strong>Zone:</strong> Zone 4, San Antonio</p>
+                    <p><strong>Verification:</strong> <span style="color: green;">✔ Verified</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="admin" class="page">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h2>Admin Control Panel</h2>
+                <button class="btn-outline" onclick="logout()">Logout Official</button>
+            </div>
+
+            <div class="grid" style="grid-template-columns: 2fr 1fr;">
+                <div class="card">
+                    <h3>Resident Database</h3>
+                    <input type="text" id="dbSearch" onkeyup="filterTable()" placeholder="Search by name...">
+                    <table id="residentTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Juan Dela Cruz</td>
+                                <td>Zone 4</td>
+                                <td>
+                                    <button class="btn-outline" style="padding: 4px 8px;" onclick="editUser('Juan Dela Cruz')">Edit</button>
+                                    <button class="btn-outline" style="padding: 4px 8px; border-color: #dc3545; color: #dc3545;" onclick="deleteUser(this)">Delete</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Maria Santos</td>
+                                <td>Zone 1</td>
+                                <td>
+                                    <button class="btn-outline" style="padding: 4px 8px;" onclick="editUser('Maria Santos')">Edit</button>
+                                    <button class="btn-outline" style="padding: 4px 8px; border-color: #dc3545; color: #dc3545;" onclick="deleteUser(this)">Delete</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 25px;">
+                    <div class="card">
+                        <h3>Process Requests</h3>
+                        <div id="admin-requests" style="margin-top: 15px;">
+                            <div style="background: #f0f7ff; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                                <small>Juan Dela Cruz</small><br>
+                                <strong>Barangay Clearance</strong>
+                                <button class="btn-blue" style="margin-top: 10px; padding: 8px;" onclick="approveRequest()">Mark as Ready</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>New Announcement</h3>
+                        <textarea id="admin-note" rows="3" placeholder="Enter message for residents..."></textarea>
+                        <button class="btn-blue" onclick="postAnnouncement()">Update Bulletin</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function login() {
+            const user = document.getElementById('username').value;
+            if (user.toLowerCase() === 'admin') {
+                showPage('admin');
+            } else {
+                showPage('dashboard');
+                const name = user || "Resident";
+                document.getElementById('user-display').innerText = "Welcome, " + name;
+                document.getElementById('profile-name').innerText = name;
+            }
+        }
+
+        function logout() {
+            document.getElementById('username').value = "";
+            document.getElementById('password').value = "";
+            showPage('landing');
+        }
+
+        function postAnnouncement() {
+            const note = document.getElementById('admin-note').value;
+            if(note.trim()) {
+                document.getElementById('announcement-text').innerText = note;
+                alert("Announcement updated for all residents.");
+                document.getElementById('admin-note').value = "";
+            }
+        }
+
+        function addRequest() {
+            const type = document.getElementById('docType').value;
+            alert(type + " request sent! Check status panel for updates.");
+        }
+
+        function approveRequest() {
+            document.getElementById('clearance-status').innerText = "Ready for Pickup";
+            document.getElementById('clearance-status').style.background = "#d4edda";
+            document.getElementById('clearance-status').style.color = "#155724";
+            alert("Request status updated to 'Ready'.");
+        }
+
+        // Admin Table Search
+        function filterTable() {
+            const input = document.getElementById("dbSearch");
+            const filter = input.value.toUpperCase();
+            const table = document.getElementById("residentTable");
+            const tr = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < tr.length; i++) {
+                let td = tr[i].getElementsByTagName("td")[0];
+                if (td) {
+                    let textValue = td.textContent || td.innerText;
+                    tr[i].style.display = textValue.toUpperCase().indexOf(filter) > -1 ? "" : "none";
+                }
+            }
+        }
+
+        function deleteUser(btn) {
+            if(confirm("Are you sure you want to delete this resident record?")) {
+                let row = btn.parentNode.parentNode;
+                row.parentNode.removeChild(row);
+            }
+        }
+
+        function editUser(name) {
+            prompt("Edit details for " + name + ":", "Address/Zone");
+        }
+    </script>
+</body>
+</html>
